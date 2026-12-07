@@ -4,6 +4,7 @@ export const DESIGN_HEIGHT = 900;
 export const STORAGE_KEYS = {
   best: 'g1308.best',
   unlocked: 'g1308.unlocked',
+  cleared: 'g1308.cleared',
   muted: 'g1308.muted',
 };
 

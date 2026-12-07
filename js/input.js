@@ -85,6 +85,10 @@ export class Input {
         event.preventDefault();
         this.game.toggleMute();
         break;
+      case 'Space':
+        event.preventDefault();
+        this.game.togglePen();
+        break;
       case 'Enter':
         this.game.acceptPrimary();
         break;
