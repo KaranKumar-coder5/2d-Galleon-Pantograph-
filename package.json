@@ -1,0 +1,19 @@
+{
+  "name": "g1308-galleon-pantograph",
+  "version": "1.0.0",
+  "private": true,
+  "description": "G1308: Galleon Pantograph — a scale-driven action-puzzle game in the flooded decks of a sunken galleon.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/"
+  },
+  "keywords": [
+    "html5",
+    "canvas",
+    "game",
+    "pantograph",
+    "puzzle"
+  ],
+  "license": "MIT"
+}

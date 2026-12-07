@@ -1,0 +1,22 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# Logs and temp files
+*.log
+npm-debug.log*
+coverage/
+tmp/
+.tmp/
+
+# Dependencies (project ships dependency-free)
+node_modules/
+
+# Local env
+.env
+.env.*
