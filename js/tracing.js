@@ -110,12 +110,6 @@ export class TraceSession {
   }
 }
 
-export function traceIsComplete(stats, overrides = {}) {
-  const coverage = overrides.requiredCoverage ?? TRACE.requiredCoverage;
-  const precision = overrides.requiredPrecision ?? TRACE.requiredPrecision;
-  return stats.coverage >= coverage && stats.precision >= precision;
-}
-
 export function gradeFromStats(stats) {
   if (stats.coverage >= 0.97 && stats.precision >= 0.9) return 'S';
   if (stats.coverage >= 0.94 && stats.precision >= 0.8) return 'A';

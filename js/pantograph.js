@@ -57,15 +57,3 @@ export function solvePantographAnchor(blueprintCenter, targetCenter, ratio) {
     y: (ratio * blueprintCenter.y - targetCenter.y) / (ratio - 1),
   };
 }
-
-export function linkageSpread(anchor, tracingPoint, ratio) {
-  const dx = tracingPoint.x - anchor.x;
-  const dy = tracingPoint.y - anchor.y;
-  const length = hypot(dx, dy) || 1;
-  return {
-    ux: dx / length,
-    uy: dy / length,
-    smallArm: length,
-    largeArm: length * ratio,
-  };
-}

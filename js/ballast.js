@@ -124,11 +124,6 @@ export class BallastLane {
   }
 }
 
-export function ballastPressureDelta(baseRate, pressure, dt, config = {}) {
-  const rate = config.rateOverride ?? baseRate;
-  return rate * dt;
-}
-
 export function floodWaterY(pressure, designHeight) {
   const t = clamp01(pressure / 100);
   return designHeight - 18 - t * 235;

@@ -20,20 +20,6 @@ export function dist(ax, ay, bx, by) {
   return hypot(ax - bx, ay - by);
 }
 
-export function smoothstep(edge0, edge1, x) {
-  const t = clamp01((x - edge0) / (edge1 - edge0));
-  return t * t * (3 - 2 * t);
-}
-
-export function easeOutCubic(t) {
-  return 1 - Math.pow(1 - clamp01(t), 3);
-}
-
-export function moveTowards(current, target, maxDelta) {
-  if (Math.abs(target - current) <= maxDelta) return target;
-  return current + Math.sign(target - current) * maxDelta;
-}
-
 export function seededRandom(seed) {
   let s = seed >>> 0;
   return function random() {
@@ -114,29 +100,6 @@ export function polylineDistance(px, py, points) {
   return best;
 }
 
-export function nearestPathIndex(px, py, points) {
-  let bestIndex = 0;
-  let bestDist = Infinity;
-  for (let i = 0; i < points.length; i += 1) {
-    const dx = points[i].x - px;
-    const dy = points[i].y - py;
-    const d = dx * dx + dy * dy;
-    if (d < bestDist) {
-      bestDist = d;
-      bestIndex = i;
-    }
-  }
-  return bestIndex;
-}
-
-export function rectContains(rect, x, y) {
-  return x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
-}
-
-export function rectCenter(rect) {
-  return { x: rect.x + rect.w / 2, y: rect.y + rect.h / 2 };
-}
-
 export function roundRectPath(ctx, x, y, w, h, r) {
   const radius = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
   ctx.beginPath();
@@ -150,17 +113,4 @@ export function roundRectPath(ctx, x, y, w, h, r) {
   ctx.lineTo(x, y + radius);
   ctx.quadraticCurveTo(x, y, x + radius, y);
   ctx.closePath();
-}
-
-export function nearestDrawLane(px, py, lanes) {
-  let best = null;
-  let bestDist = Infinity;
-  for (const lane of lanes) {
-    const d = dist(px, py, lane.handle.x, lane.handle.y);
-    if (d < bestDist) {
-      best = lane;
-      bestDist = d;
-    }
-  }
-  return { lane: best, distance: bestDist };
 }
