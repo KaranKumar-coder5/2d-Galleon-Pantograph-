@@ -1257,7 +1257,8 @@ button:focus-visible {
     display: block;
     position: absolute;
     left: 50%;
-    bottom: 8px;
+    top: 150px;
+    bottom: auto;
     transform: translateX(-50%);
     z-index: 8;
     font-family: var(--mono);
@@ -1266,6 +1267,10 @@ button:focus-visible {
     color: rgba(200, 181, 140, 0.5);
     white-space: nowrap;
     pointer-events: none;
+  }
+
+  .hud.is-hidden ~ .rotate-hint {
+    display: none;
   }
 }
 
