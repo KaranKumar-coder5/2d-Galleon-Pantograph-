@@ -317,15 +317,17 @@ export class Game {
     this.unlockAudio();
     this.hud.hideToast();
 
+    const isTouch = event?.pointerType === 'touch';
+    const switchRadius = isTouch ? 100 : 60;
     for (const target of this.targets) {
       if (target.complete) continue;
-      if (dist(point.x, point.y, target.def.switch.x, target.def.switch.y) <= 60) {
+      if (dist(point.x, point.y, target.def.switch.x, target.def.switch.y) <= switchRadius) {
         this.toggleMirror(target);
         return;
       }
     }
 
-    const grabRadius = event?.pointerType === 'touch' ? 96 : TRACE.grabRadius;
+    const grabRadius = isTouch ? 130 : TRACE.grabRadius;
     let chosen = null;
     let chosenDistance = Infinity;
     for (const target of this.targets) {
@@ -434,7 +436,7 @@ export class Game {
 
   nudgeFromKey(code, shift = false) {
     if (this.state !== 'playing' || this.dragging || this.finishTimer > 0) return;
-    const step = shift ? 6 : 2;
+    const step = shift ? 2 : 6;
     const delta = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[code];
     if (!delta) return;
     this.moveActiveHandle(delta[0], delta[1]);
